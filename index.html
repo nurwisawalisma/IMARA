@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barakah Hijau — Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============================================================ LANDING / PUBLIC-GUEST ============================================================ -->
+<div id="landing-shell">
+  <div class="top-nav">
+    <div class="brand">
+      <div class="brand-mark"><span>BH</span></div>
+      <div class="brand-text"><h1>Barakah Hijau</h1><p>Growing Impact, Empowering Ummah</p></div>
+    </div>
+    <div class="nav-links">
+      <button class="lnav active" data-p="home">Beranda</button>
+      <button class="lnav" data-p="about">Tentang</button>
+      <button class="lnav" data-p="carakerja">Cara Kerja</button>
+      <button class="lnav" data-p="marketplace">Marketplace</button>
+      <button class="lnav" data-p="artikel">Artikel & Insight</button>
+      <button class="lnav" data-p="faq">FAQ</button>
+    </div>
+    <div class="nav-right">
+      <button class="cta-login" onclick="goAuth()">Masuk / Daftar</button>
+    </div>
+  </div>
+
+  <div class="land-body">
+
+    <!-- ---- BERANDA ---- -->
+    <div class="lpage" id="lp-home">
+      <div class="hero">
+        <div>
+          <h2>Platform Validasi Dampak untuk Proyek UMKM Hijau Berkelanjutan</h2>
+          <p class="lead">Barakah Hijau menghubungkan Lembaga Amil Zakat, perusahaan, dan UMKM hijau melalui sistem validasi dan pemantauan dampak yang transparan dan terukur.</p>
+          <div class="feature-row">
+            <div class="f"><div class="ic">&#127793;</div><div class="t">Skor Hijau Proyek</div></div>
+            <div class="f"><div class="ic">&#128202;</div><div class="t">Monitoring Real-time</div></div>
+            <div class="f"><div class="ic">&#128203;</div><div class="t">Laporan Dampak</div></div>
+            <div class="f"><div class="ic">&#129504;</div><div class="t">Keputusan Berbasis Data</div></div>
+          </div>
+        </div>
+        <div class="flow-card">
+          <h3>Alur Utama Platform</h3>
+          <div class="flow-step"><div class="n">1</div><div class="txt"><strong>Registrasi & Login</strong><span>Pengguna mendaftar sesuai peran masing-masing</span></div></div>
+          <div class="flow-step"><div class="n">2</div><div class="txt"><strong>Pengajuan Proyek</strong><span>UMKM mengajukan proyek hijau beserta dokumen</span></div></div>
+          <div class="flow-step"><div class="n">3</div><div class="txt"><strong>Verifikasi & Assessment</strong><span>Admin dan Assessor menilai kelayakan proyek</span></div></div>
+          <div class="flow-step"><div class="n">4</div><div class="txt"><strong>Pendanaan</strong><span>LAZ/perusahaan memilih dan mendanai proyek</span></div></div>
+          <div class="flow-step"><div class="n">5</div><div class="txt"><strong>Monitoring & Impact Reporting</strong><span>Dampak dipantau dan dilaporkan secara transparan</span></div></div>
+        </div>
+      </div>
+
+      <p class="section-q">Anda masuk sebagai siapa?</p>
+      <div class="role-grid">
+        <div class="role-card umkm">
+          <div class="ric">&#127793;</div>
+          <h4>UMKM / Pengelola Proyek</h4>
+          <p>Ajukan proyek hijau, kelola pendanaan, dan laporkan perkembangan usaha Anda secara berkala.</p>
+          <button class="role-btn" onclick="enterDashboard()">Masuk sebagai UMKM &rarr;</button>
+        </div>
+        <div class="role-card funder">
+          <div class="ric">&#128202;</div>
+          <h4>LAZ / Perusahaan (Funder)</h4>
+          <p>Temukan proyek hijau tervalidasi dan pantau penyaluran dana serta dampaknya secara transparan.</p>
+          <button class="role-btn" onclick="enterFunderDashboard()">Masuk sebagai Funder &rarr;</button>
+        </div>
+        <div class="role-card admin">
+          <div class="ric">&#128737;&#65039;</div>
+          <h4>Admin / Assessor</h4>
+          <p>Kelola verifikasi, assessment, pengguna, dan analitik platform secara keseluruhan.</p>
+          <button class="role-btn" onclick="enterAdminDashboard()">Masuk sebagai Admin &rarr;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---- TENTANG ---- -->
+    <div class="lpage" id="lp-about" style="display:none;">
+      <p class="section-q" style="text-align:left;">Tentang Barakah Hijau</p>
+      <div class="about-grid">
+        <div class="about-block">
+          <h3>Visi</h3>
+          <p>Menjadi standar validasi dan pelaporan dampak UMKM hijau berbasis ZISWAF yang paling dipercaya di Indonesia.</p>
+        </div>
+        <div class="about-block">
+          <h3>Misi</h3>
+          <p>Membangun metodologi skoring hijau yang kredibel bersama ahli lingkungan, menyediakan dashboard dampak bagi Lembaga Amil Zakat, dan menjembatani UMKM hijau binaan dengan pendanaan CSR perusahaan secara terukur dan transparan.</p>
+        </div>
+      </div>
+      <div class="principle-strip">
+        <div class="principle"><div class="ic">&#9989;</div><b>Transparan</b><span>Setiap proses terdokumentasi dan dapat dipantau real-time.</span></div>
+        <div class="principle"><div class="ic">&#128200;</div><b>Terukur</b><span>Dampak ekonomi, sosial, dan lingkungan diukur dengan indikator jelas.</span></div>
+        <div class="principle"><div class="ic">&#9770;&#65039;</div><b>Amanah</b><span>Berbasis prinsip syariah, amanah, dan akuntabel.</span></div>
+        <div class="principle"><div class="ic">&#127793;</div><b>Berkelanjutan</b><span>Mendorong pertumbuhan UMKM dan kelestarian lingkungan.</span></div>
+      </div>
+    </div>
+
+    <!-- ---- CARA KERJA ---- -->
+    <div class="lpage" id="lp-carakerja" style="display:none;">
+      <p class="section-q" style="text-align:left;">Cara Kerja Barakah Hijau</p>
+      <p style="font-size:13px;color:var(--ink-soft);margin:-10px 0 22px;max-width:600px;">Delapan tahap yang dilalui setiap proyek, dari pengajuan oleh UMKM hingga laporan dampak untuk pengambilan keputusan.</p>
+
+      <div class="stepper">
+        <div class="step"><div class="circ">&#128100;<span class="num">1</span></div><strong>Registrasi & Login</strong><span>Pengguna mendaftar sesuai peran masing-masing.</span></div>
+        <div class="step-arrow">&rarr;</div>
+        <div class="step"><div class="circ">&#128221;<span class="num">2</span></div><strong>Pengajuan Proyek</strong><span>UMKM mengajukan proyek beserta dokumen pendukung.</span></div>
+        <div class="step-arrow">&rarr;</div>
+        <div class="step"><div class="circ">&#9989;<span class="num">3</span></div><strong>Verifikasi Administrasi</strong><span>Admin memverifikasi kelengkapan dokumen proyek.</span></div>
+        <div class="step-arrow">&rarr;</div>
+        <div class="step"><div class="circ">&#128203;<span class="num">4</span></div><strong>Assessment & Scoring</strong><span>Assessor menilai proyek dan menghasilkan Skor Hijau.</span></div>
+        <div class="step-arrow">&rarr;</div>
+        <div class="step"><div class="circ">&#127793;<span class="num">5</span></div><strong>Proyek Tervalidasi</strong><span>Proyek lolos assessment dan tampil di marketplace.</span></div>
+        <div class="step-arrow">&rarr;</div>
+        <div class="step"><div class="circ">&#128176;<span class="num">6</span></div><strong>Pendanaan</strong><span>LAZ atau perusahaan memilih dan mendanai proyek.</span></div>
+        <div class="step-arrow">&rarr;</div>
+        <div class="step"><div class="circ">&#128200;<span class="num">7</span></div><strong>Monitoring Berkala</strong><span>UMKM melapor, Assessor melakukan review berkala.</span></div>
+        <div class="step-arrow">&rarr;</div>
+        <div class="step"><div class="circ">&#128196;<span class="num">8</span></div><strong>Impact Reporting</strong><span>Dampak diolah menjadi laporan dan insight.</span></div>
+      </div>
+      <div class="cycle-note-wrap"><span class="cycle-note">&#8635; Siklus berkelanjutan untuk dampak yang lebih besar</span></div>
+
+      <p class="eyebrow">Alur navigasi setiap peran</p>
+      <div class="role-legend">
+        <div class="legend-card"><div class="ic">&#127978;</div><b>UMKM</b><i>Pengaju Proyek</i><span>Mengajukan dan mengelola proyek berkelanjutan.</span></div>
+        <div class="legend-card"><div class="ic">&#127974;</div><b>LAZ / CSR</b><i>Pemberi Dana</i><span>Mendanai proyek dan mengukur dampak.</span></div>
+        <div class="legend-card"><div class="ic">&#11088;</div><b>Assessor</b><i>Penilai Proyek</i><span>Menilai kelayakan proyek dan memberikan skor.</span></div>
+        <div class="legend-card"><div class="ic">&#128737;&#65039;</div><b>Admin</b><i>Pengelola Platform</i><span>Mengelola platform dan memastikan kualitas data.</span></div>
+        <div class="legend-card"><div class="ic">&#127760;</div><b>Public / Guest</b><i>Pengunjung</i><span>Mengakses informasi publik dan mendaftar akun.</span></div>
+      </div>
+    </div>
+
+    <!-- ---- MARKETPLACE (PREVIEW) ---- -->
+    <div class="lpage" id="lp-marketplace" style="display:none;">
+      <p class="eyebrow">Marketplace proyek hijau</p>
+      <div class="preview-banner">&#128274; Anda melihat pratinjau publik. <button style="background:none;border:none;color:var(--forest-dark);font-weight:700;text-decoration:underline;padding:0;font-size:12.5px;" onclick="goAuth()">Masuk sebagai LAZ / Perusahaan</button> untuk mengajukan pendanaan.</div>
+      <div class="filter-row" id="mkt-filter">
+        <div class="chip active" data-tier="semua">Semua</div>
+        <div class="chip" data-tier="Tumbuh">Tumbuh</div>
+        <div class="chip" data-tier="Berkembang">Berkembang</div>
+        <div class="chip" data-tier="Matang">Matang</div>
+      </div>
+      <div class="company-grid" id="mkt-grid"></div>
+    </div>
+
+    <!-- ---- ARTIKEL & INSIGHT ---- -->
+    <div class="lpage" id="lp-artikel" style="display:none;">
+      <p class="eyebrow">Artikel & insight</p>
+      <div class="article-grid" id="article-grid"></div>
+    </div>
+
+    <!-- ---- FAQ ---- -->
+    <div class="lpage" id="lp-faq" style="display:none;">
+      <p class="section-q" style="text-align:left;">Pertanyaan yang Sering Diajukan</p>
+      <div class="faq-list" id="faq-list"></div>
+    </div>
+
+    <!-- ---- LOGIN / DAFTAR ---- -->
+    <div class="lpage" id="lp-auth" style="display:none;">
+      <p class="section-q">Masuk ke Barakah Hijau</p>
+      <div class="auth-wrap">
+        <div class="auth-tabs">
+          <button class="atab active" data-a="masuk">Masuk</button>
+          <button class="atab" data-a="daftar">Daftar</button>
+        </div>
+
+        <div id="auth-masuk">
+          <label class="field-label">Email</label>
+          <input class="field-input" type="text" placeholder="nama@email.com">
+          <label class="field-label">Kata Sandi</label>
+          <input class="field-input" type="password" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;">
+          <button class="auth-submit" onclick="handleAuthSubmit()">Masuk</button>
+        </div>
+
+        <div id="auth-daftar" style="display:none;">
+          <label class="field-label">Daftar sebagai</label>
+          <div class="role-pick" id="role-pick">
+            <div class="rp active" data-r="UMKM">UMKM</div>
+            <div class="rp" data-r="LAZ">LAZ / Perusahaan</div>
+            <div class="rp" data-r="Assessor">Assessor</div>
+            <div class="rp" data-r="Admin">Admin</div>
+          </div>
+          <label class="field-label">Nama Lengkap</label>
+          <input class="field-input" type="text" placeholder="Nama Anda">
+          <label class="field-label">Email</label>
+          <input class="field-input" type="text" placeholder="nama@email.com">
+          <label class="field-label">Kata Sandi</label>
+          <input class="field-input" type="password" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;">
+          <button class="auth-submit" onclick="handleAuthSubmit()">Daftar</button>
+        </div>
+
+        <div class="auth-switch" id="auth-switch-line">Belum punya akun? <button onclick="switchAuthTab('daftar')">Daftar di sini</button></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================ DASHBOARD UMKM ============================================================ -->
+<div id="dashboard-shell">
+  <div class="sidebar">
+    <div class="brand"><div class="brand-mark"><span>BH</span></div><div class="brand-text"><h1>Barakah Hijau</h1><p>Dashboard UMKM</p></div></div>
+    <div class="side-nav">
+      <button class="dnav active" data-p="dashboard"><span class="dot"></span>Dashboard</button>
+      <button class="dnav" data-p="detail"><span class="dot"></span>Detail Proyek</button>
+      <button class="dnav" data-p="monitoring"><span class="dot"></span>Monitoring</button>
+      <button class="dnav" data-p="score"><span class="dot"></span>Skor Hijau Proyek</button>
+    </div>
+    <div class="exit"><button onclick="exitDashboard()">&larr; Kembali ke Beranda</button></div>
+  </div>
+
+  <div class="dash-main">
+
+    <div class="dpage" id="dp-dashboard">
+      <div class="dash-topbar">
+        <div><h2>Selamat datang, Siti Aminah</h2><p>Kelola proyek dan laporan perkembangan usaha Anda.</p></div>
+        <div class="avatar">SA</div>
+      </div>
+      <div class="stat-strip">
+        <div class="stat-card"><div class="num">87/100</div><div class="lbl">Skor Hijau Proyek</div></div>
+        <div class="stat-card"><div class="num">Terverifikasi</div><div class="lbl">Status verifikasi &middot; 12 Mei 2026</div></div>
+        <div class="stat-card"><div class="num">Rp 50 jt</div><div class="lbl">Total pendanaan diterima</div></div>
+        <div class="stat-card"><div class="num">65%<span class="up"> &nearr;</span></div><div class="lbl">Progress proyek</div></div>
+      </div>
+
+      <div class="dash-grid">
+        <div>
+          <div class="card" style="margin-bottom:18px;">
+            <h3>Proyek Aktif</h3>
+            <div class="project-mini">
+              <div class="project-thumb">&#127812;</div>
+              <div class="meta">
+                <strong>Budidaya Jamur Tiram Ramah Lingkungan</strong>
+                <span>Sektor Pertanian &middot; Bogor, Jawa Barat</span>
+              </div>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:65%"></div></div>
+            <p style="font-size:11.5px;color:var(--ink-soft);margin:8px 0 0;">Dana diterima Rp 50.000.000 dari Rp 80.000.000</p>
+          </div>
+          <div class="card">
+            <h3>Ringkasan Dampak Sementara</h3>
+            <div class="impact-row">
+              <div class="impact-item"><div class="ic">&#128200;</div><div class="v">+28%</div><div class="l">Omzet naik</div></div>
+              <div class="impact-item"><div class="ic">&#128101;</div><div class="v">+3</div><div class="l">Tenaga kerja</div></div>
+              <div class="impact-item"><div class="ic">&#9851;&#65039;</div><div class="v">1.250 kg</div><div class="l">Limbah diolah</div></div>
+              <div class="impact-item"><div class="ic">&#127757;</div><div class="v">0,85 t</div><div class="l">Emisi berkurang</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Notifikasi Terbaru</h3>
+          <div class="notif-item"><div class="dot"></div><span>Laporan monitoring bulan Mei perlu diunggah.</span></div>
+          <div class="notif-item"><div class="dot"></div><span>Pendampingan online dijadwalkan 22 Mei 2026.</span></div>
+          <div class="notif-item"><div class="dot"></div><span>Verifikasi dokumen tambahan diperlukan.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dpage" id="dp-detail" style="display:none;">
+      <div class="dash-topbar"><div><h2>Detail Proyek</h2><p>Informasi lengkap proyek yang sedang Anda kelola.</p></div><div class="avatar">SA</div></div>
+      <div class="detail-hero">
+        <div class="thumb">&#127812;</div>
+        <div>
+          <h2 style="font-size:20px;font-weight:600;color:var(--forest-dark);">Budidaya Jamur Tiram Ramah Lingkungan</h2>
+          <div class="tag-row">
+            <span class="pill tier">Terverifikasi</span>
+            <span class="pill">Sektor Pertanian</span>
+            <span class="pill">Bogor, Jawa Barat</span>
+          </div>
+        </div>
+      </div>
+      <div class="tab-row" id="detail-tabs">
+        <button class="active" data-t="overview">Overview</button>
+        <button data-t="timeline">Timeline</button>
+        <button data-t="monitoring">Monitoring</button>
+        <button data-t="dokumen">Dokumen</button>
+      </div>
+
+      <div id="dt-overview">
+        <div class="fund-grid">
+          <div class="card"><h3>Pendanaan</h3><p class="mono" style="font-size:18px;color:var(--forest-dark);">Rp 50.000.000 / Rp 80.000.000</p><div class="bar-track"><div class="bar-fill" style="width:62%"></div></div></div>
+          <div class="card"><h3>Skor Hijau</h3><p class="mono" style="font-size:18px;color:var(--forest-dark);">87 / 100 &middot; Sangat Layak</p></div>
+          <div class="card"><h3>Tenaga Kerja</h3><p class="mono" style="font-size:18px;color:var(--forest-dark);">3 Orang &middot; Tetap</p></div>
+        </div>
+      </div>
+
+      <div id="dt-timeline" style="display:none;">
+        <div class="card">
+          <div class="timeline-item done"><div class="tl-dot"></div><div class="tt"><strong>Pengajuan Proyek</strong><span>12 Apr 2026</span></div></div>
+          <div class="timeline-item done"><div class="tl-dot"></div><div class="tt"><strong>Verifikasi</strong><span>20 Apr 2026</span></div></div>
+          <div class="timeline-item done"><div class="tl-dot"></div><div class="tt"><strong>Assessment</strong><span>05 Mei 2026</span></div></div>
+          <div class="timeline-item done"><div class="tl-dot"></div><div class="tt"><strong>Pendanaan</strong><span>10 Mei 2026</span></div></div>
+          <div class="timeline-item active"><div class="tl-dot"></div><div class="tt"><strong>Monitoring</strong><span>Berjalan</span></div></div>
+        </div>
+      </div>
+
+      <div id="dt-monitoring" style="display:none;">
+        <div class="card"><h3>Ringkasan Monitoring Terakhir</h3><p style="font-size:12.5px;color:var(--ink-soft);">Lihat detail lengkap di halaman Monitoring pada menu sidebar.</p></div>
+      </div>
+
+      <div id="dt-dokumen" style="display:none;">
+        <div class="card"><h3>Dokumen Proyek</h3><p style="font-size:12.5px;color:var(--ink-soft);">Proposal proyek, surat verifikasi, dan laporan pendukung akan tampil di sini.</p></div>
+      </div>
+    </div>
+
+    <div class="dpage" id="dp-monitoring" style="display:none;">
+      <div class="dash-topbar"><div><h2>Monitoring</h2><p>Riwayat laporan perkembangan usaha bulanan Anda.</p></div><div class="avatar">SA</div></div>
+      <div class="report-item">
+        <div class="rh"><strong>Laporan Mei 2026</strong><span>Diunggah 30 Mei 2026</span></div>
+        <div class="report-metrics">
+          <div class="m"><b>Rp 18.500.000</b><span>Omzet &middot; naik 12%</span></div>
+          <div class="m"><b>3 Orang</b><span>Tenaga kerja &middot; tetap</span></div>
+          <div class="m"><b>65%</b><span>Progress kegiatan</span></div>
+        </div>
+      </div>
+      <div class="report-item">
+        <div class="rh"><strong>Laporan April 2026</strong><span>Diunggah 29 Apr 2026</span></div>
+        <div class="report-metrics">
+          <div class="m"><b>Rp 16.500.000</b><span>Omzet &middot; naik 8%</span></div>
+          <div class="m"><b>2 Orang</b><span>Tenaga kerja &middot; tetap</span></div>
+          <div class="m"><b>55%</b><span>Progress kegiatan</span></div>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="alert('Prototipe: formulir tambah laporan akan tersedia pada versi produksi.')">+ Tambah Laporan Bulan Ini</button>
+    </div>
+
+    <div class="dpage" id="dp-score" style="display:none;">
+      <div class="dash-topbar"><div><h2>Skor Hijau Proyek</h2><p>Rincian penilaian dan rekomendasi untuk proyek Anda.</p></div><div class="avatar">SA</div></div>
+      <div class="score-hero">
+        <div class="score-ring-big" style="background:conic-gradient(#B98F1F 87%, #E8ECE1 0)">
+          <div class="inner"><div class="n">87</div><div class="t">Sangat Layak</div></div>
+        </div>
+        <div>
+          <h3 style="font-size:16px;font-weight:600;color:var(--forest-dark);margin-bottom:6px;">Budidaya Jamur Tiram Ramah Lingkungan</h3>
+          <p style="font-size:12.5px;color:var(--ink-soft);max-width:420px;line-height:1.6;">Skor ini dihitung dari empat pilar penilaian berdasarkan data lapangan dan laporan monitoring bulanan Anda.</p>
+        </div>
+      </div>
+      <p class="eyebrow">Rincian skor per pilar</p>
+      <div class="pillar-grid">
+        <div class="pillar"><div class="top"><span class="lbl">Environmental</span><span class="val">90</span></div><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div><p class="desc">Pengelolaan limbah dan efisiensi sumber daya proyek.</p></div>
+        <div class="pillar"><div class="top"><span class="lbl">Economic</span><span class="val">85</span></div><div class="bar-track"><div class="bar-fill" style="width:85%"></div></div><p class="desc">Pertumbuhan omzet dan keberlanjutan usaha.</p></div>
+        <div class="pillar"><div class="top"><span class="lbl">Social</span><span class="val">88</span></div><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div><p class="desc">Penyerapan tenaga kerja dan manfaat bagi komunitas sekitar.</p></div>
+        <div class="pillar"><div class="top"><span class="lbl">Governance</span><span class="val">86</span></div><div class="bar-track"><div class="bar-fill" style="width:86%"></div></div><p class="desc">Kedisiplinan pelaporan dan kepatuhan pendampingan.</p></div>
+      </div>
+      <div class="reco-box"><b>Rekomendasi</b><p>Tingkatkan efisiensi pengelolaan limbah untuk mendorong skor Environmental lebih tinggi, dan pastikan laporan bulan berikutnya diunggah tepat waktu untuk menjaga skor Governance Anda.</p></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================ DASHBOARD LAZ / PERUSAHAAN (FUNDER) ============================================================ -->
+<div id="funder-shell" style="display:none;min-height:100vh;grid-template-columns:230px 1fr;">
+  <div class="sidebar">
+    <div class="brand"><div class="brand-mark"><span>BH</span></div><div class="brand-text"><h1>Barakah Hijau</h1><p>Dashboard LAZ / Perusahaan</p></div></div>
+    <div class="side-nav">
+      <button class="fnav active" data-p="dashboard"><span class="dot"></span>Dashboard</button>
+      <button class="fnav" data-p="marketplace"><span class="dot"></span>Marketplace</button>
+      <button class="fnav" data-p="detail"><span class="dot"></span>Detail Proyek</button>
+      <button class="fnav" data-p="impact"><span class="dot"></span>Impact Dashboard</button>
+    </div>
+    <div class="exit"><button onclick="exitFunderDashboard()">&larr; Kembali ke Beranda</button></div>
+  </div>
+
+  <div class="dash-main">
+
+    <!-- FUNDER: DASHBOARD -->
+    <div class="fpage" id="fp-dashboard">
+      <div class="dash-topbar">
+        <div><h2>Selamat datang, LAZ Amanah</h2><p>Pantau dampak dan temukan proyek hijau terbaik untuk didanai.</p></div>
+        <div class="avatar">LA</div>
+      </div>
+      <div class="stat-strip-5">
+        <div class="stat-card"><div class="num">286</div><div class="lbl">Total proyek</div></div>
+        <div class="stat-card"><div class="num">Rp 1,52 M</div><div class="lbl">Dana tersalurkan</div></div>
+        <div class="stat-card"><div class="num">184</div><div class="lbl">UMKM aktif</div></div>
+        <div class="stat-card"><div class="num">56</div><div class="lbl">Mustahik graduasi</div></div>
+        <div class="stat-card"><div class="num">12,45 t</div><div class="lbl">Pengurangan emisi CO2e</div></div>
+      </div>
+
+      <div class="dash-grid" style="margin-bottom:18px;">
+        <div class="card">
+          <h3>Distribusi Proyek per Sektor</h3>
+          <div class="donut-wrap">
+            <div class="donut-chart" style="background:conic-gradient(#1F3D2B 0% 38%, #3B6350 38% 62%, #B98F1F 62% 80%, #8A6D3F 80% 92%, #D3DACB 92% 100%)">
+              <div class="inner"><div class="n">286</div><div class="t">Total Proyek</div></div>
+            </div>
+            <div class="legend-list">
+              <div class="legend-row"><span class="sw" style="background:#1F3D2B"></span>Pertanian<b>38%</b></div>
+              <div class="legend-row"><span class="sw" style="background:#3B6350"></span>Peternakan<b>24%</b></div>
+              <div class="legend-row"><span class="sw" style="background:#B98F1F"></span>Daur Ulang<b>18%</b></div>
+              <div class="legend-row"><span class="sw" style="background:#8A6D3F"></span>Energi Terbarukan<b>12%</b></div>
+              <div class="legend-row"><span class="sw" style="background:#D3DACB"></span>Lainnya<b>8%</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Tren Dana Tersalurkan (6 Bulan Terakhir)</h3>
+          <div class="mini-bars">
+            <div class="b" style="height:38%"><em>620</em><span>Des</span></div>
+            <div class="b" style="height:48%"><em>780</em><span>Jan</span></div>
+            <div class="b" style="height:59%"><em>950</em><span>Feb</span></div>
+            <div class="b" style="height:70%"><em>1.120</em><span>Mar</span></div>
+            <div class="b" style="height:85%"><em>1.350</em><span>Apr</span></div>
+            <div class="b" style="height:100%"><em>1.520</em><span>Mei</span></div>
+          </div>
+          <p style="font-size:10.5px;color:var(--ink-soft);margin:6px 0 0;">Dalam juta rupiah</p>
+        </div>
+      </div>
+
+      <p class="eyebrow">Proyek terbaru di marketplace</p>
+      <div class="company-grid" id="fdash-mkt-grid" style="margin-bottom:22px;"></div>
+
+      <div class="card">
+        <h3>Pendanaan Terbaru</h3>
+        <div id="funding-list"></div>
+      </div>
+    </div>
+
+    <!-- FUNDER: MARKETPLACE -->
+    <div class="fpage" id="fp-marketplace" style="display:none;">
+      <div class="dash-topbar"><div><h2>Marketplace Proyek</h2><p>Temukan proyek hijau tervalidasi untuk Anda danai.</p></div><div class="avatar">LA</div></div>
+      <div class="filter-row" id="fmkt-filter">
+        <div class="chip active" data-tier="semua">Semua</div>
+        <div class="chip" data-tier="Tumbuh">Tumbuh</div>
+        <div class="chip" data-tier="Berkembang">Berkembang</div>
+        <div class="chip" data-tier="Matang">Matang</div>
+      </div>
+      <div class="company-grid" id="fmkt-grid"></div>
+    </div>
+
+    <!-- FUNDER: DETAIL PROYEK -->
+    <div class="fpage" id="fp-detail" style="display:none;">
+      <div class="dash-topbar"><div><h2>Detail Proyek</h2><p>Informasi lengkap dan status pendanaan proyek terpilih.</p></div><div class="avatar">LA</div></div>
+      <div id="funder-detail-content"></div>
+    </div>
+
+    <!-- FUNDER: IMPACT DASHBOARD -->
+    <div class="fpage" id="fp-impact" style="display:none;">
+      <div class="dash-topbar"><div><h2>Impact Dashboard</h2><p>Ringkasan dampak kumulatif dari seluruh proyek yang telah Anda danai.</p></div><div class="avatar">LA</div></div>
+      <div class="stat-strip-5">
+        <div class="stat-card"><div class="num">Rp 982 jt</div><div class="lbl">Total dana Anda salurkan</div></div>
+        <div class="stat-card"><div class="num">+21%<span class="up"> &nearr;</span></div><div class="lbl">Omzet UMKM binaan</div></div>
+        <div class="stat-card"><div class="num">12,45 t</div><div class="lbl">Pengurangan emisi CO2e</div></div>
+        <div class="stat-card"><div class="num">56</div><div class="lbl">Mustahik graduasi</div></div>
+        <div class="stat-card"><div class="num">4</div><div class="lbl">Rata-rata durasi (tahun)</div></div>
+      </div>
+      <div class="card" style="margin-bottom:18px;">
+        <h3>Distribusi Dampak per Sektor</h3>
+        <div class="donut-wrap">
+          <div class="donut-chart" style="background:conic-gradient(#1F3D2B 0% 42%, #3B6350 42% 68%, #B98F1F 68% 100%)">
+            <div class="inner"><div class="n">Rp 982jt</div><div class="t">Total Disalurkan</div></div>
+          </div>
+          <div class="legend-list">
+            <div class="legend-row"><span class="sw" style="background:#1F3D2B"></span>Pertanian Berkelanjutan<b>42%</b></div>
+            <div class="legend-row"><span class="sw" style="background:#3B6350"></span>Pengelolaan Sampah Organik<b>26%</b></div>
+            <div class="legend-row"><span class="sw" style="background:#B98F1F"></span>Sektor lainnya<b>32%</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="esg-banner">
+        <div class="txt">
+          <h3>Laporan dampak siap untuk pelaporan ESG</h3>
+          <p>Rekap dampak lingkungan dan sosial dari seluruh UMKM binaan yang telah Anda danai, dalam format siap pakai untuk laporan keberlanjutan perusahaan.</p>
+        </div>
+        <button onclick="alert('Prototipe: unduhan laporan ESG akan tersedia pada versi produksi.')">Unduh Laporan ESG</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================ DASHBOARD ADMIN / ASSESSOR ============================================================ -->
+<div id="admin-shell" style="display:none;min-height:100vh;grid-template-columns:230px 1fr;">
+  <div class="sidebar">
+    <div class="brand"><div class="brand-mark"><span>BH</span></div><div class="brand-text"><h1>Barakah Hijau</h1><p>Dashboard Admin / Assessor</p></div></div>
+    <div class="side-nav">
+      <button class="anav active" data-p="dashboard"><span class="dot"></span>Dashboard</button>
+      <button class="anav" data-p="verifikasi"><span class="dot"></span>Verifikasi Proyek</button>
+      <button class="anav" data-p="assessment"><span class="dot"></span>Assessment</button>
+      <button class="anav" data-p="users"><span class="dot"></span>User Management</button>
+      <button class="anav" data-p="analytics"><span class="dot"></span>Analytics</button>
+    </div>
+    <div class="exit"><button onclick="exitAdminDashboard()">&larr; Kembali ke Beranda</button></div>
+  </div>
+
+  <div class="dash-main">
+
+    <!-- ADMIN: DASHBOARD -->
+    <div class="apage" id="ap-dashboard">
+      <div class="dash-topbar">
+        <div><h2>Ringkasan Platform</h2><p>Pantau seluruh aktivitas verifikasi, assessment, dan pendanaan proyek.</p></div>
+        <div class="avatar">AD</div>
+      </div>
+      <div class="stat-strip">
+        <div class="stat-card"><div class="num">128</div><div class="lbl">Proyek masuk</div></div>
+        <div class="stat-card"><div class="num">98</div><div class="lbl">Proyek terverifikasi</div></div>
+        <div class="stat-card"><div class="num">82</div><div class="lbl">Proyek diskoring</div></div>
+        <div class="stat-card"><div class="num">71</div><div class="lbl">Proyek di marketplace</div></div>
+      </div>
+
+      <div class="dash-grid" style="margin-bottom:18px;">
+        <div class="card">
+          <h3>Status Proyek</h3>
+          <div class="funnel-item"><div class="flabel">Proyek Masuk</div><div class="fbar-track"><div class="fbar-fill" style="width:100%">128</div></div></div>
+          <div class="funnel-item"><div class="flabel">Verifikasi</div><div class="fbar-track"><div class="fbar-fill" style="width:77%;background:#3B6350;">98</div></div></div>
+          <div class="funnel-item"><div class="flabel">Assessment</div><div class="fbar-track"><div class="fbar-fill" style="width:64%;background:#3B6350;">82</div></div></div>
+          <div class="funnel-item"><div class="flabel">Marketplace</div><div class="fbar-track"><div class="fbar-fill" style="width:55%;background:#B98F1F;">71</div></div></div>
+          <div class="funnel-item"><div class="flabel">Didanai</div><div class="fbar-track"><div class="fbar-fill" style="width:34%;background:#B98F1F;">43</div></div></div>
+        </div>
+        <div class="card">
+          <h3>Grafik Proyek per Sektor</h3>
+          <div class="donut-wrap">
+            <div class="donut-chart" style="background:conic-gradient(#1F3D2B 0% 38%, #3B6350 38% 62%, #B98F1F 62% 80%, #8A6D3F 80% 92%, #D3DACB 92% 100%)">
+              <div class="inner"><div class="n">128</div><div class="t">Total Proyek</div></div>
+            </div>
+            <div class="legend-list">
+              <div class="legend-row"><span class="sw" style="background:#1F3D2B"></span>Pertanian<b>38%</b></div>
+              <div class="legend-row"><span class="sw" style="background:#3B6350"></span>Peternakan<b>24%</b></div>
+              <div class="legend-row"><span class="sw" style="background:#B98F1F"></span>Daur Ulang<b>18%</b></div>
+              <div class="legend-row"><span class="sw" style="background:#8A6D3F"></span>Energi Terbarukan<b>12%</b></div>
+              <div class="legend-row"><span class="sw" style="background:#D3DACB"></span>Lainnya<b>8%</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Aktivitas Terbaru</h3>
+        <div class="notif-item"><div class="dot"></div><span><strong>Proyek "EcoFarm Batik"</strong> telah diverifikasi &middot; 10 Mei 2026</span></div>
+        <div class="notif-item"><div class="dot"></div><span>Assessor memberikan skor pada proyek <strong>"Budidaya Jamur Tiram"</strong> &middot; 10 Mei 2026</span></div>
+        <div class="notif-item"><div class="dot"></div><span>Proyek <strong>"Bank Sampah Nur Ilahi"</strong> disetujui ke marketplace &middot; 9 Mei 2026</span></div>
+      </div>
+    </div>
+
+    <!-- ADMIN: VERIFIKASI PROYEK -->
+    <div class="apage" id="ap-verifikasi" style="display:none;">
+      <div class="dash-topbar"><div><h2>Verifikasi Proyek</h2><p>Periksa kelengkapan dokumen sebelum proyek lanjut ke tahap assessment.</p></div><div class="avatar">AD</div></div>
+      <div class="card">
+        <div class="queue-row">
+          <div class="qmeta"><strong>EcoFarm Batik</strong><span>Diajukan oleh Koperasi Tani Makmur &middot; 14 Mei 2026</span></div>
+          <div class="qaction"><span class="status-pill pending">Menunggu Verifikasi</span><button class="btn-ghost" onclick="openVerifyModal('EcoFarm Batik','Koperasi Tani Makmur')">Verifikasi Dokumen</button></div>
+        </div>
+        <div class="queue-row">
+          <div class="qmeta"><strong>Peternakan Ayam Petelur Kandang Closed House</strong><span>Diajukan oleh Fajar Pujiastuti &middot; 8 Mei 2026</span></div>
+          <div class="qaction"><span class="status-pill pending">Menunggu Verifikasi</span><button class="btn-ghost" onclick="openVerifyModal('Peternakan Ayam Petelur','Fajar Pujiastuti')">Verifikasi Dokumen</button></div>
+        </div>
+        <div class="queue-row">
+          <div class="qmeta"><strong>Bank Sampah Nur Ilahi</strong><span>Diajukan oleh Komunitas Nur Ilahi &middot; 18 Mei 2026</span></div>
+          <div class="qaction"><span class="status-pill pending">Menunggu Verifikasi</span><button class="btn-ghost" onclick="openVerifyModal('Bank Sampah Nur Ilahi','Komunitas Nur Ilahi')">Verifikasi Dokumen</button></div>
+        </div>
+        <div class="queue-row">
+          <div class="qmeta"><strong>Green House Melon Barokah</strong><span>Diajukan oleh Sutris Pujiastuti &middot; 4 Mei 2026</span></div>
+          <div class="qaction"><span class="status-pill verified">Terverifikasi</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN: ASSESSMENT -->
+    <div class="apage" id="ap-assessment" style="display:none;">
+      <div class="dash-topbar"><div><h2>Assessment</h2><p>Nilai proyek yang telah terverifikasi untuk menghasilkan Skor Hijau.</p></div><div class="avatar">AD</div></div>
+      <div class="card">
+        <div class="queue-row">
+          <div class="qmeta"><strong>Kelompok Daur Ulang Amanah</strong><span>Terverifikasi 10 Mei 2026</span></div>
+          <div class="qaction"><span class="status-pill pending">Menunggu Penilaian</span><button class="btn-ghost" onclick="openScoreModal('Kelompok Daur Ulang Amanah')">Nilai Proyek</button></div>
+        </div>
+        <div class="queue-row">
+          <div class="qmeta"><strong>Budidaya Maggot BSF</strong><span>Terverifikasi 10 Mei 2026</span></div>
+          <div class="qaction"><span class="status-pill pending">Menunggu Penilaian</span><button class="btn-ghost" onclick="openScoreModal('Budidaya Maggot BSF')">Nilai Proyek</button></div>
+        </div>
+        <div class="queue-row">
+          <div class="qmeta"><strong>Green Bee Farm</strong><span>Dinilai 18 Mei 2026</span></div>
+          <div class="qaction"><span class="status-pill scored">Skor 86/100</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN: USER MANAGEMENT -->
+    <div class="apage" id="ap-users" style="display:none;">
+      <div class="dash-topbar"><div><h2>User Management</h2><p>Kelola pengguna dari seluruh peran di platform.</p></div><div class="avatar">AD</div></div>
+      <input class="user-search" type="text" placeholder="Cari nama atau email pengguna" disabled>
+      <div class="card">
+        <table class="user-table">
+          <thead><tr><th>Nama</th><th>Peran</th><th>Email</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>Siti Aminah</td><td><span class="role-tag">UMKM</span></td><td>siti.aminah@email.com</td><td><span class="status-pill verified">Aktif</span></td><td><button class="btn-ghost" onclick="alert('Prototipe: detail pengguna akan tersedia pada versi produksi.')">Lihat</button></td></tr>
+            <tr><td>LAZ Amanah</td><td><span class="role-tag">LAZ / CSR</span></td><td>kontak@lazamanah.or.id</td><td><span class="status-pill verified">Aktif</span></td><td><button class="btn-ghost" onclick="alert('Prototipe: detail pengguna akan tersedia pada versi produksi.')">Lihat</button></td></tr>
+            <tr><td>Budi Santoso</td><td><span class="role-tag">Assessor</span></td><td>budi.santoso@email.com</td><td><span class="status-pill verified">Aktif</span></td><td><button class="btn-ghost" onclick="alert('Prototipe: detail pengguna akan tersedia pada versi produksi.')">Lihat</button></td></tr>
+            <tr><td>PT Hijau Lestari</td><td><span class="role-tag">LAZ / CSR</span></td><td>csr@hijaulestari.co.id</td><td><span class="status-pill verified">Aktif</span></td><td><button class="btn-ghost" onclick="alert('Prototipe: detail pengguna akan tersedia pada versi produksi.')">Lihat</button></td></tr>
+            <tr><td>Koperasi Tani Makmur</td><td><span class="role-tag">UMKM</span></td><td>koptan.makmur@email.com</td><td><span class="status-pill rejected">Nonaktif</span></td><td><button class="btn-ghost" onclick="alert('Prototipe: detail pengguna akan tersedia pada versi produksi.')">Lihat</button></td></tr>
+            <tr><td>Rina Wulandari</td><td><span class="role-tag">Assessor</span></td><td>rina.w@email.com</td><td><span class="status-pill verified">Aktif</span></td><td><button class="btn-ghost" onclick="alert('Prototipe: detail pengguna akan tersedia pada versi produksi.')">Lihat</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ADMIN: ANALYTICS -->
+    <div class="apage" id="ap-analytics" style="display:none;">
+      <div class="dash-topbar"><div><h2>Analytics</h2><p>Wawasan pertumbuhan dan sebaran platform secara keseluruhan.</p></div><div class="avatar">AD</div></div>
+      <div class="stat-strip">
+        <div class="stat-card"><div class="num">1.245</div><div class="lbl">Total pengguna</div></div>
+        <div class="stat-card"><div class="num">184</div><div class="lbl">Proyek aktif</div></div>
+        <div class="stat-card"><div class="num">+15%<span class="up"> &nearr;</span></div><div class="lbl">Pertumbuhan pengguna</div></div>
+        <div class="stat-card"><div class="num">86</div><div class="lbl">Rata-rata Skor Hijau</div></div>
+      </div>
+      <div class="dash-grid">
+        <div class="card">
+          <h3>Pertumbuhan Pengguna (6 Bulan Terakhir)</h3>
+          <div class="mini-bars">
+            <div class="b" style="height:45%"><em>720</em><span>Des</span></div>
+            <div class="b" style="height:55%"><em>840</em><span>Jan</span></div>
+            <div class="b" style="height:64%"><em>960</em><span>Feb</span></div>
+            <div class="b" style="height:76%"><em>1.050</em><span>Mar</span></div>
+            <div class="b" style="height:88%"><em>1.150</em><span>Apr</span></div>
+            <div class="b" style="height:100%"><em>1.245</em><span>Mei</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Sebaran Proyek per Wilayah</h3>
+          <div class="donut-wrap">
+            <div class="donut-chart" style="background:conic-gradient(#1F3D2B 0% 52%, #3B6350 52% 73%, #B98F1F 73% 87%, #D3DACB 87% 100%)">
+              <div class="inner"><div class="n">184</div><div class="t">Proyek Aktif</div></div>
+            </div>
+            <div class="legend-list">
+              <div class="legend-row"><span class="sw" style="background:#1F3D2B"></span>Jawa<b>52%</b></div>
+              <div class="legend-row"><span class="sw" style="background:#3B6350"></span>Sumatera<b>21%</b></div>
+              <div class="legend-row"><span class="sw" style="background:#B98F1F"></span>Sulawesi<b>14%</b></div>
+              <div class="legend-row"><span class="sw" style="background:#D3DACB"></span>Lainnya<b>13%</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Shared confirmation modal for verification & scoring -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal-box" id="modal-box"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
