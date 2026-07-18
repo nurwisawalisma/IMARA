@@ -1,0 +1,45 @@
+/* Small fallback utilities to make the Tailwind-like classes used in index.html render minimally
+   Add this after styles.css in your HTML head if you don't use Tailwind. */
+:root{ --container-padding:20px; }
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;padding:0;font-family:Inter, sans-serif}
+.hidden{display:none}
+.block{display:block}
+.flex{display:flex}
+.grid{display:grid}
+.items-center{align-items:center}
+.justify-between{justify-content:space-between}
+.justify-center{justify-content:center}
+.w-full{width:100%}
+.h-full{height:100%}
+.fixed{position:fixed}
+.absolute{position:absolute}
+.relative{position:relative}
+.top-0{top:0}
+.left-0{left:0}
+.right-0{right:0}
+.bottom-0{bottom:0}
+.z-50{z-index:50}
+.mx-auto{margin-left:auto;margin-right:auto}
+.px-margin-desktop{padding-left:var(--container-padding);padding-right:var(--container-padding)}
+.max-w-container-max{max-width:1180px}
+.rounded-full{border-radius:9999px}
+.rounded-xl{border-radius:12px}
+.bg-surface{background:#F9FAFB}
+.bg-primary{background:#006A3B}
+.text-white{color:#fff}
+.text-primary{color:#006A3B}
+.font-bold{font-weight:700}
+.shadow-lg{box-shadow:0 10px 30px rgba(0,0,0,0.08)}
+.border{border:1px solid rgba(0,0,0,0.06)}
+.transition-all{transition:all .2s ease}
+/* small helpers used by scripts */
+.opacity-0{opacity:0}
+.opacity-100{opacity:1}
+.translate-y-8{transform:translateY(2rem)}
+.translate-y-0{transform:translateY(0)}
+.duration-700{transition-duration:700ms}
+.ease-out{transition-timing-function:cubic-bezier(0,0,0.2,1)}
+
+/* make tables responsive */
+table{border-collapse:collapse;width:100%}
